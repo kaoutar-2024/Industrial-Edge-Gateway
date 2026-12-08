@@ -19,7 +19,11 @@ jobs:
       - run: python tests/integration.py
       - run: pip install pillow
       - run: python generate_demo.py
+      - run: sudo apt-get install -y ffmpeg
+      - run: ffmpeg -y -i results/demo.gif -vf "fps=25,format=yuv420p" -movflags +faststart results/demo.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: visual-demo
-          path: results/demo.gif
+          path: |
+            results/demo.gif
+            results/demo.mp4
