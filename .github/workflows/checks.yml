@@ -17,3 +17,9 @@ jobs:
       - run: sudo systemctl stop mosquitto || true
       - run: pip install -r requirements.txt
       - run: python tests/integration.py
+      - run: pip install pillow
+      - run: python generate_demo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-demo
+          path: results/demo.gif
