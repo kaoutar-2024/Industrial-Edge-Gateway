@@ -103,3 +103,9 @@ The automated outage and recovery scenario passed in GitHub Actions. Queue capac
 ![Concept demonstration](docs/demo-cycle.svg)
 
 This animation explains the intended workflow; it is not a runtime recording. Some viewers may display a static frame.
+
+## Actual browser capture
+
+![Running local simulation interface](docs/media/gateway-ui.png)
+
+Captured automatically in Chromium during the local software integration lab.
