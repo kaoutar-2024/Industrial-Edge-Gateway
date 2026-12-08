@@ -20,6 +20,14 @@
 
 The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/Industrial-Edge-Gateway/actions/runs/48157174796/artifacts/16214920844)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. These are generated simulations, not recordings of a physical installation.
 
+## Generated demonstration
+
+![Illustrative gateway outage and recovery](docs/media/demo.gif)
+
+[View MP4 demonstration](docs/media/demo.mp4)
+
+This animation uses illustrative queue values; measured integration results are documented separately in the linked successful workflow.
+
 ## Project details
 
 A small industrial telemetry gateway built around a simulated PLC. The goal is to separate field acquisition from upstream messaging and retain measurements locally when the broker is unavailable.
