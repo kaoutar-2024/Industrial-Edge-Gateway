@@ -67,3 +67,9 @@ Expected behavior is documented, not measured. The gateway has not yet been comp
 ## Automated checks
 
 [View GitHub Actions runs](https://github.com/kaoutar-2024/Industrial-Edge-Gateway/actions). The workflow performs selected prototype checks; a successful run does not establish full runtime integration or hardware validation.
+
+## Animated concept demonstration
+
+![Concept demonstration](docs/demo-cycle.svg)
+
+This animation explains the intended workflow; it is not a runtime recording. Some viewers may display a static frame.
