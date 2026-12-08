@@ -1,4 +1,26 @@
-# Industrial Edge Gateway
+<h1 align="center">Industrial Edge Gateway</h1>
+<p align="center"><strong>Reliable industrial telemetry with offline buffering</strong></p>
+<p align="center">C++17 · Modbus TCP · MQTT · SQLite</p>
+<p align="center"><a href="https://github.com/kaoutar-2024/Industrial-Edge-Gateway/actions/runs/48156296457"><img alt="Verified workflow" src="https://img.shields.io/badge/verified%20workflow-passed-brightgreen"></a> <a href="https://github.com/kaoutar-2024/Industrial-Edge-Gateway/actions"><img alt="CI" src="https://github.com/kaoutar-2024/Industrial-Edge-Gateway/actions/workflows/checks.yml/badge.svg"></a> <img alt="Scope" src="https://img.shields.io/badge/scope-software%20prototype-blue"></p>
+
+## Highlights
+
+- Virtual PLC acquisition and JSON telemetry
+- SQLite store-and-forward with MQTT QoS 1
+- Streamlit queue monitor
+- Automated broker outage and recovery test
+
+## Visual overview
+
+![Architecture](docs/architecture.svg)
+
+![Illustrative animation](docs/demo-cycle.svg)
+
+[Verified test results](https://github.com/kaoutar-2024/Industrial-Edge-Gateway/actions/runs/48156296457) · [Demo export workflow](https://github.com/kaoutar-2024/Industrial-Edge-Gateway/actions/runs/48157174796) · [Validation scope and limitations](docs/validation.md)
+
+The demo workflow is configured to export GIF and MP4 files as artifacts. Check its status before downloading. These are generated simulations, not recordings of a physical installation.
+
+## Project details
 
 A small industrial telemetry gateway built around a simulated PLC. The goal is to separate field acquisition from upstream messaging and retain measurements locally when the broker is unavailable.
 
@@ -40,7 +62,7 @@ Check that register changes appear in the subscriber. Stop the broker and inspec
 
 ## Scope
 
-Software simulation on a local computer. No Siemens PLC or ARM64 hardware deployment has been verified. Integration tests are pending.
+Software simulation on a local computer. No Siemens PLC or ARM64 hardware deployment has been verified. The virtual integration test passed in GitHub Actions.
 
 ## Gateway architecture
 
@@ -62,7 +84,7 @@ streamlit run monitor.py
 3. Stop the local test broker and observe the pending queue count increasing.
 4. Restart the broker and subscriber. Observe acknowledged messages and the pending count decreasing.
 
-Expected behavior is documented, not measured. The gateway has not yet been compiled or integration-tested here. Queue capacity, retry backoff, duplicate handling and secure transport remain limitations. Use only the isolated local simulation.
+The automated outage and recovery scenario passed in GitHub Actions. Queue capacity, retry backoff, duplicate handling and secure transport remain limitations. Use only the isolated local simulation.
 
 ## Automated checks
 
