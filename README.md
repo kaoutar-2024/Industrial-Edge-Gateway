@@ -36,8 +36,30 @@ Start the simulator with `python simulator.py`. In separate terminals, start a l
 
 ## Validation plan
 
-Check that register changes appear in the subscriber. Stop the broker and inspect the SQLite queue, then restart it and observe publication. The current prototype uses QoS 0 and does not guarantee acknowledged delivery; backlog draining and error handling need improvement.
+Check that register changes appear in the subscriber. Stop the broker and inspect the SQLite queue, then restart it and observe publication. The updated prototype requests QoS 1 and removes a queued message only after its publish callback. It attempts to drain up to 20 messages per cycle. Duplicate delivery remains possible; this is not exactly-once delivery.
 
 ## Scope
 
 Software simulation on a local computer. No Siemens PLC or ARM64 hardware deployment has been verified. Integration tests are pending.
+
+## Gateway architecture
+
+![Gateway architecture](docs/architecture.svg)
+
+## Queue monitor
+
+In the activated Python environment, install and start the local monitor from the same working directory as the gateway:
+
+```bash
+pip install -r requirements-monitor.txt
+streamlit run monitor.py
+```
+
+## Outage demonstration
+
+1. Start the PLC simulator, broker, subscriber and gateway.
+2. Observe incoming JSON messages.
+3. Stop the local test broker and observe the pending queue count increasing.
+4. Restart the broker and subscriber. Observe acknowledged messages and the pending count decreasing.
+
+Expected behavior is documented, not measured. The gateway has not yet been compiled or integration-tested here. Queue capacity, retry backoff, duplicate handling and secure transport remain limitations. Use only the isolated local simulation.
