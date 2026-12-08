@@ -63,3 +63,7 @@ streamlit run monitor.py
 4. Restart the broker and subscriber. Observe acknowledged messages and the pending count decreasing.
 
 Expected behavior is documented, not measured. The gateway has not yet been compiled or integration-tested here. Queue capacity, retry backoff, duplicate handling and secure transport remain limitations. Use only the isolated local simulation.
+
+## Automated checks
+
+[View GitHub Actions runs](https://github.com/kaoutar-2024/Industrial-Edge-Gateway/actions). The workflow performs selected prototype checks; a successful run does not establish full runtime integration or hardware validation.
