@@ -17,6 +17,11 @@ jobs:
       - run: sudo systemctl stop mosquitto || true
       - run: pip install -r requirements.txt
       - run: python tests/integration.py
+      - name: Capture gateway monitor
+        run: |
+          pip install -r requirements-monitor.txt playwright
+          python -m playwright install --with-deps chromium
+          python tests/capture_ui.py
       - run: pip install pillow
       - run: python generate_demo.py
       - run: sudo apt-get install -y ffmpeg
@@ -27,11 +32,12 @@ jobs:
           path: |
             results/demo.gif
             results/demo.mp4
+            results/gateway-ui.png
       - name: Publish generated media
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
             mkdir -p docs/media
-            cp results/demo.gif results/demo.mp4 docs/media/
+            cp results/demo.gif results/demo.mp4 results/gateway-ui.png docs/media/
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -f docs/media/
